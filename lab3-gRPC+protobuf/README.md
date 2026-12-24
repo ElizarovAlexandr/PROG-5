@@ -21,7 +21,7 @@ python greeter_server.py
 
 Исходные контракты лежат в `grpc_practice/protos`, иллюстрации выполнения — в `images`, ноутбук из задания сохранен рядом с README.
 
-Ссылка на репозиторий: https://github.com/ElizarovAlexandr/PROG5/tree/main/lab3-gRPC%2Bprotobuf
+Ссылка на репозиторий: https://github.com/ElizarovAlexandr/PROG-5/tree/main/lab3-gRPC%2Bprotobuf
 
 ## Docker
 
