@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel", "build"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prog5-open-weather-elizarov"
+version = "0.1.0"
+description = "Небольшой Python-пакет для получения погоды через Open-Meteo API"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Elizarov Alexandr"}]
+keywords = ["weather", "open-meteo", "api", "python"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
+dependencies = ["requests>=2.31.0"]
+
+[project.urls]
+Repository = "https://github.com/ElizarovAlexandr/PROG-5/tree/main/lab2-pypi"
+Issues = "https://github.com/ElizarovAlexandr/PROG-5/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

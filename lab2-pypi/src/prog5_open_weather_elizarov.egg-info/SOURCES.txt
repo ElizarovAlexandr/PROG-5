@@ -1,0 +1,12 @@
+LICENSE
+README.md
+pyproject.toml
+src/prog5_open_weather_elizarov.egg-info/PKG-INFO
+src/prog5_open_weather_elizarov.egg-info/SOURCES.txt
+src/prog5_open_weather_elizarov.egg-info/dependency_links.txt
+src/prog5_open_weather_elizarov.egg-info/requires.txt
+src/prog5_open_weather_elizarov.egg-info/top_level.txt
+src/prog5_weather/__init__.py
+src/prog5_weather/client.py
+src/prog5_weather/models.py
+tests/test_client.py
