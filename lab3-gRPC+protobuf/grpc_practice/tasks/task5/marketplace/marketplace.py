@@ -42,6 +42,8 @@ app = FastAPI(title="Marketplace", version="1.0.0", lifespan=lifespan)
 async def fetch_recommendations(
     stub: RecommendationsStub, user_id: int, category: CategoryName, max_results: int
 ) -> list[BookOut]:
+    if CATEGORIES[category] == BookCategory.BOOK_CATEGORY_UNSPECIFIED:
+        raise HTTPException(status_code=400, detail="category is required")
     request = RecommendationRequest(
         user_id=user_id, category=CATEGORIES[category], max_results=max_results
     )
