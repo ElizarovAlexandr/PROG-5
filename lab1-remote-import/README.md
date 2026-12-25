@@ -51,7 +51,7 @@ print(myremotemodule.myfoo())
 ```python
 from student_package import calculator, greeting
 print(calculator.add(2, 3))
-print(greeting.hello("Алексей"))
+print(greeting.hello("Александр"))
 ```
 
 ## Шаг 4. Демонстрация одной командой.
@@ -69,7 +69,7 @@ python demo.py
 ```text
 Студент 3 курса: модуль импортирован удалённо
 2 + 3 = 5
-Привет, Алексей!
+Привет, Александр!
 ```
 
 ## Шаг 5. Проверка.
@@ -83,3 +83,4 @@ python -m unittest discover -s tests -v
 ## Вывод.
 
 В этой работе я расширил стандартный механизм `import`. Теперь Python может брать исходный код из каталога, доступного по HTTP. Основная цепочка такая: hook принимает URL, finder ищет имя файла, loader скачивает и выполняет код.
+

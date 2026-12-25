@@ -1,4 +1,4 @@
-"""Демонстрация удалённого импорта, запускаемая одной кнопкой в VS Code."""
+
 
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -24,8 +24,9 @@ try:
 
     print(myremotemodule.myfoo())
     print("2 + 3 =", calculator.add(2, 3))
-    print(greeting.hello("Алексей"))
+    print(greeting.hello("Александр"))
 finally:
     server.shutdown()
     server.server_close()
+
 
