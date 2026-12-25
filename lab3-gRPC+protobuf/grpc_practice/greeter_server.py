@@ -16,7 +16,7 @@ class Greeter(helloworld_pb2_grpc.GreeterServicer):
 
     def SayMyName(self, request, context):
         return helloworld_pb2.MyNameReply(
-            message=f"— You're {request.name}.\n— You're goddamn right."
+            message=f"— Your name is {request.name}.\n— Correct."
         )
 
 
@@ -32,3 +32,4 @@ def serve(port: int = 50051) -> None:
 if __name__ == "__main__":
     logging.basicConfig()
     serve()
+

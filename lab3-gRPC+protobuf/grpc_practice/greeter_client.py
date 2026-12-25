@@ -15,10 +15,11 @@ def run() -> None:
         response = stub.SayHelloAgain(helloworld_pb2.HelloRequest(name="you"), timeout=5)
         print("Greeter client received:", response.message)
                                                                  
-        response = stub.SayMyName(helloworld_pb2.MyNameRequest(name="Heisenberg"), timeout=5)
+        response = stub.SayMyName(helloworld_pb2.MyNameRequest(name="Student"), timeout=5)
         print(response.message)
 
 
 if __name__ == "__main__":
     logging.basicConfig()
     run()
+
