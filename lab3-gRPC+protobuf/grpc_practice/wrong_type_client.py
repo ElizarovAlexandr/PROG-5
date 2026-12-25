@@ -6,5 +6,6 @@ import helloworld_pb2_grpc
 with grpc.insecure_channel("localhost:50051") as channel:
     stub = helloworld_pb2_grpc.GreeterStub(channel)
                                                                                
-    wrong = stub.SayMyName(helloworld_pb2.MyNameReply(message="Heisenberg"), timeout=5)
+    wrong = stub.SayMyName(helloworld_pb2.MyNameReply(message="Student"), timeout=5)
     print(wrong.message)
+
