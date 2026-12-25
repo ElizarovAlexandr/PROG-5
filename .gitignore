@@ -8,3 +8,7 @@ __pycache__/
 **/__pycache__/
 *.log
 *.err
+
+# local generated notes and checks
+outputs/
+work/
