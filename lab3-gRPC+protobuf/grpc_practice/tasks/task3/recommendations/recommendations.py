@@ -9,10 +9,10 @@ from recommendations_pb2 import BookCategory, BookRecommendation, Recommendation
 
 BOOKS_BY_CATEGORY = {
     BookCategory.BOOK_CATEGORY_MYSTERY: [
-        BookRecommendation(id=1, title="The Maltese Falcon"),
-        BookRecommendation(id=2, title="Murder on the Orient Express"),
-        BookRecommendation(id=3, title="The Hound of the Baskervilles"),
-        BookRecommendation(id=4, title="The Name of the Rose"),
+        BookRecommendation(id=1, title="Software Design"),
+        BookRecommendation(id=2, title="Python Basics"),
+        BookRecommendation(id=3, title="Distributed Systems"),
+        BookRecommendation(id=4, title="Programming Practice"),
     ],
     BookCategory.BOOK_CATEGORY_SCIENCE_FICTION: [
         BookRecommendation(id=5, title="The Hitchhiker's Guide to the Galaxy"),
