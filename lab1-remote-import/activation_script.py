@@ -98,7 +98,7 @@ def url_hook(path_entry: str):
     return URLFinder(base_url, _module_names(response.text))
 
 
-# Хук должен быть зарегистрирован до добавления URL в sys.path.
+                                                               
 if url_hook not in sys.path_hooks:
     sys.path_hooks.append(url_hook)
     sys.path_importer_cache.clear()

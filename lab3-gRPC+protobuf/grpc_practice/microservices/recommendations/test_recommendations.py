@@ -37,7 +37,7 @@ def stub():
     [
         (BookCategory.BOOK_CATEGORY_MYSTERY, 0, grpc.StatusCode.INVALID_ARGUMENT),
         (BookCategory.BOOK_CATEGORY_UNSPECIFIED, 1, grpc.StatusCode.INVALID_ARGUMENT),
-        (99, 1, grpc.StatusCode.NOT_FOUND),   # неизвестное значение enum допустимо в proto3
+        (99, 1, grpc.StatusCode.NOT_FOUND),                                                 
     ],
 )
 def test_errors(stub, category, max_results, expected_code):

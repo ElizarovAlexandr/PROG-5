@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 from threading import Thread
 
-import activation_script  # регистрирует URL hook
+import activation_script                         
 
 
 rootserver = Path(__file__).with_name("rootserver")

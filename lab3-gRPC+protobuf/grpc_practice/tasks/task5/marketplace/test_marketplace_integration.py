@@ -35,7 +35,7 @@ def test_homepage_uses_selected_category():
 
 
 def test_invalid_argument_returns_400(monkeypatch):
-    # FastAPI принимает mystery, а Recommendations получает незаданную категорию.
+                                                                                 
     monkeypatch.setitem(
         marketplace.CATEGORIES, "mystery", BookCategory.BOOK_CATEGORY_UNSPECIFIED
     )

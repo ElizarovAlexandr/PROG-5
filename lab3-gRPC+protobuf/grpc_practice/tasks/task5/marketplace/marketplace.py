@@ -29,7 +29,7 @@ class BookOut(BaseModel):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Один канал на всё время работы приложения
+                                               
     channel = grpc.aio.insecure_channel(f"{RECOMMENDATIONS_HOST}:{RECOMMENDATIONS_PORT}")
     app.state.recommendations = RecommendationsStub(channel)
     yield

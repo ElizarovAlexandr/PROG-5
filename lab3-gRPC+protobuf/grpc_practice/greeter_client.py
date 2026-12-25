@@ -14,7 +14,7 @@ def run() -> None:
         print("Greeter client received:", response.message)
         response = stub.SayHelloAgain(helloworld_pb2.HelloRequest(name="you"), timeout=5)
         print("Greeter client received:", response.message)
-        # Аргумент — сообщение ЗАПРОСА MyNameRequest с полем name
+                                                                 
         response = stub.SayMyName(helloworld_pb2.MyNameRequest(name="Heisenberg"), timeout=5)
         print(response.message)
 

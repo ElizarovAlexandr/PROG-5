@@ -12,7 +12,7 @@ class StatsServicer(stats_pb2_grpc.StatsServicer):
         if request.start < 0:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "start must be >= 0")
         for value in range(request.start, -1, -1):
-            if not context.is_active():          # клиент отменил вызов
+            if not context.is_active():                                
                 print("Countdown: клиент отключился", flush=True)
                 return
             yield stats_pb2.CountdownReply(value=value)
@@ -20,7 +20,7 @@ class StatsServicer(stats_pb2_grpc.StatsServicer):
 
     def Sum(self, request_iterator, context):
         total, count = 0.0, 0
-        for number in request_iterator:          # читаем поток до конца
+        for number in request_iterator:                                 
             total += number.value
             count += 1
         return stats_pb2.SumReply(total=total, count=count)

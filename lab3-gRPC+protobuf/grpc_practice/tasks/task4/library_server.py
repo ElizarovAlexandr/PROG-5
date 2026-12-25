@@ -8,7 +8,7 @@ from grpc_reflection.v1alpha import reflection
 
 from library.v1 import library_pb2, library_service_pb2, library_service_pb2_grpc
 
-API_TOKEN = "secret-token"   # в реальном проекте — из переменной окружения или хранилища секретов
+API_TOKEN = "secret-token"                                                                        
 
 
 def make_books() -> dict[int, library_pb2.Book]:
@@ -33,7 +33,7 @@ class LibraryService(library_service_pb2_grpc.LibraryServiceServicer):
     def GetBook(self, request, context):
         metadata = dict(context.invocation_metadata())
         request_id = metadata.get("x-request-id", "-")
-        # Завершающие метаданные клиент получит вместе с ответом или ошибкой
+                                                                            
         context.set_trailing_metadata([("x-request-id", request_id), ("x-served-by", "library-1")])
         if request.id <= 0:
             context.abort(grpc.StatusCode.INVALID_ARGUMENT, "id must be positive")
@@ -62,8 +62,8 @@ class LibraryService(library_service_pb2_grpc.LibraryServiceServicer):
         if metadata.get("authorization") != f"Bearer {API_TOKEN}":
             context.abort(grpc.StatusCode.UNAUTHENTICATED, "Missing or invalid token")
         finish_at = time.monotonic() + request.work_seconds
-        while time.monotonic() < finish_at:        # имитация долгой работы
-            if not context.is_active():            # дедлайн истёк или клиент отменил вызов
+        while time.monotonic() < finish_at:                                
+            if not context.is_active():                                                    
                 print("BuildReport: клиент больше не ждёт, прекращаем работу", flush=True)
                 return library_service_pb2.Report()
             time.sleep(0.05)

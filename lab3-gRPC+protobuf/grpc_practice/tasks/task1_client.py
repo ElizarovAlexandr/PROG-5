@@ -7,7 +7,7 @@ import task1_server
 
 def run(port: int) -> None:
     print("Will try to greet world ...")
-    # Канал — соединение с сервером; with закрывает его по завершении
+                                                                     
     with grpc.insecure_channel(f'127.0.0.1:{port}') as channel:
         stub = task1_pb2_grpc.GreeterStub(channel)
         response = stub.SayHello(task1_pb2.HelloRequest(name="you"), timeout=5)
