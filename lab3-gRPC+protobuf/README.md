@@ -1,78 +1,101 @@
-# Лабораторная работа 3. gRPC, protobuf и Docker
+# Отчет о проделанной работе
 
 Выполнил Елизаров Александр.
 
-## Цель работы
+---
 
-В этой работе я попробовал несколько способов связи между программами. Сначала сделал простые примеры gRPC и protobuf, потом собрал два связанных сервиса — `recommendations` и `marketplace` — в Docker Compose.
+## Установка зависимостей
 
-## Основные папки
-
-- `grpc_practice/protos` — файлы с описанием сообщений и сервисов `.proto`
-- `grpc_practice/*_pb2.py` — код сообщений, сгенерированный из protobuf
-- `grpc_practice/*_pb2_grpc.py` — классы клиента и сервера gRPC
-- `grpc_practice/greeter_server.py` и `greeter_client.py` — простая демонстрация
-- `grpc_practice/library` — пример сервиса библиотеки
-- `grpc_practice/microservices/recommendations` — gRPC-сервис рекомендаций
-- `grpc_practice/microservices/marketplace` — HTTP-сервис с главной страницей
-- `grpc_practice/microservices/compose.yaml` — запуск двух контейнеров
-- `images` — скриншоты выполнения
-
-## Как работает protobuf
-
-В `.proto` я описываю структуру сообщения и методы сервиса. Например, у запроса рекомендации есть идентификатор пользователя, категория и максимальное количество книг. После этого `grpcio-tools` генерирует Python-файлы. Вручную редактировать сгенерированные файлы неудобно, поэтому исходным контрактом считается именно `.proto`.
-
-## Запуск простой демонстрации
-
-```powershell
-cd lab3-gRPC+protobuf
+```bash
 python -m pip install -r requirements.txt
+```
+
+## Greeter
+
+Сначала запустил сервер:
+
+```bash
 cd grpc_practice
 python greeter_server.py
 ```
 
-Во втором терминале:
+В другом окне запустил клиент:
 
-```powershell
-cd lab3-gRPC+protobuf\grpc_practice
+```bash
 python greeter_client.py
 ```
 
-В клиенте создаётся канал, затем Stub отправляет запрос серверу и получает ответ. Внешне это похоже на вызов обычного метода, но фактически вызов уходит в другой процесс.
+Клиент создает канал и через GreeterStub отправляет запрос на сервер.
 
-## Запуск микросервисов через Docker
+## Protobuf
 
-```powershell
-cd lab3-gRPC+protobuf\grpc_practice\microservices
-docker compose up --build
+В папке grpc_practice/protos лежат описания сообщений и сервисов. Из них генерируются файлы *_pb2.py и *_pb2_grpc.py.
+
+```bash
+python -m grpc_tools.protoc -I protos --python_out=. --pyi_out=. --grpc_python_out=. protos/helloworld.proto
 ```
 
-После запуска проверка выполняется в браузере:
+## Docker
 
-```text
-http://127.0.0.1:8000/
-http://127.0.0.1:8000/api/v1/recommendations?user_id=1&category=mystery&max_results=3
+### Запуск контейнеров
+
+Recommendations:
+
+![Запуск recommendations](./images/building_recomendations.png)
+
+Marketplace:
+
+![Запуск marketplace](./images/building_marketplace.png)
+
+### Создание сети
+
+Microservices:
+
+![Сеть микросервисов](./images/microservices_network.png)
+
+Recommendation:
+
+![Сеть recommendations](./images/recommendations_network.png)
+
+Marketplace:
+
+![Сеть marketplace](./images/marketplace_network.png)
+
+### Получаем ответ от сервера
+
+![Ответ от сервера](./images/server_response.png)
+
+## Через compose.yaml
+
+```bash
+cd grpc_practice/microservices
+docker compose build
+docker compose up -d
+docker compose ps
 ```
 
-Остановить контейнеры можно так:
+Building with compose:
 
-```powershell
-docker compose down
-```
+![Сборка через compose](./images/compose_build.png)
 
-## Схема работы сервисов
+docker compose ps:
 
-Пользователь открывает HTTP-адрес `marketplace`. Marketplace принимает запрос, создаёт protobuf-сообщение `RecommendationRequest` и вызывает метод `Recommend` у сервиса `recommendations` по gRPC. Recommendations выбирает книги и возвращает `RecommendationResponse`. Marketplace преобразует ответ в JSON или HTML.
+![docker compose ps](./images/compose_ps.png)
 
-В Docker Compose имя `recommendations` используется как сетевой адрес второго контейнера. Поэтому в переменной `RECOMMENDATIONS_HOST` не используется `localhost`.
+Other:
 
-## Проверка ошибок
+![Дополнительная проверка](./images/compose_other.png)
 
-Если категория не передана или число книг меньше единицы, сервис возвращает ошибку protobuf/gRPC со статусом `INVALID_ARGUMENT`. Marketplace переводит её в HTTP 400. Если сервис рекомендаций выключен, marketplace отвечает HTTP 503.
+Marketplace доступен по адресу http://127.0.0.1:8000. Он принимает HTTP-запрос и обращается к recommendations по gRPC.
+
+## Упражнения
+
+1. В Greeter добавлен метод Goodbye.
+2. Проверен размер бинарной сериализации protobuf.
+3. В запрос рекомендаций добавлен фильтр exclude_ids.
+4. Проверен потоковый метод AddBooks.
+5. Marketplace получил параметр category и переводит INVALID_ARGUMENT в HTTP 400.
 
 ## Вывод
 
-Я разобрался, как из одного `.proto` получается код для клиента и сервера, и как два сервиса могут общаться по gRPC. Docker Compose удобен тем, что одной командой создаёт сеть и запускает оба контейнера.
-
-[Подробный отчёт](REPORT.md)
-
+В работе я познакомился с protobuf и gRPC, а потом связал сервис рекомендаций с HTTP-сервисом marketplace. Docker Compose запускает оба сервиса в одной сети.
